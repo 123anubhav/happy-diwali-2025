@@ -880,6 +880,130 @@
             text-decoration: none;
             font-weight: bold;
         }
+        
+        /* Music Controls */
+        .controls-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        #musicBtn {
+            background: linear-gradient(135deg, #9400d3, #4b0082);
+            padding: 18px 30px;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+        }
+        
+        #musicBtn.playing {
+            background: linear-gradient(135deg, #ff1493, #ffd700);
+            animation: musicPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(255, 215, 0, 0.8);
+            }
+        }
+        
+        /* Fixed Music Button */
+        .music-control-fixed {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #9400d3, #4b0082);
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #ffd700;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .music-control-fixed:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .music-control-fixed.playing {
+            background: linear-gradient(135deg, #ff1493, #ffd700);
+            animation: musicPulse 1.5s ease-in-out infinite;
+        }
+        
+        /* Music Control Panel */
+        .music-control-panel {
+            position: fixed;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        /* Music Slider */
+        .music-slider-container {
+            position: fixed;
+            right: 20px;
+            width: 150px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+        
+        .music-control-fixed:hover + .music-slider-container,
+        .music-slider-container:hover {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .music-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #4b0082, #9400d3);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .music-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffd700;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        .music-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffd700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        /* Desktop positioning */
+        .music-control-panel {
+            top: 20px;
+        }
+        
+        .music-slider-container {
+            top: 80px;
+        }
+        
+        /* Hide the default audio element */
+        audio {
+            display: none;
+        }
+        
         @media (max-width: 768px) {
             .diya-interactive-container {
                 gap: 35px;
@@ -920,6 +1044,31 @@
             }
             .rangoli-section {
                 min-height: 650px;
+            }
+            .controls-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            /* Adjust fixed button for mobile - position at bottom right, moved further up */
+            .music-control-panel {
+                top: auto;
+                bottom: 60px;
+            }
+            
+            .music-control-fixed {
+                top: auto;
+                bottom: 0;
+                right: 20px;
+                padding: 12px 15px;
+                font-size: 1rem;
+            }
+            
+            .music-slider-container {
+                top: auto;
+                bottom: 60px;
+                right: 20px;
+                width: 120px;
             }
         }
         @media (max-width: 480px) {
@@ -968,5 +1117,29 @@
             }
             .center-mandala::before {
                 font-size: 30px;
+            }
+            .controls-container {
+                gap: 15px;
+            }
+            #musicBtn {
+                padding: 15px 25px;
+            }
+            
+            /* Further adjust fixed button for small mobile screens */
+            .music-control-panel {
+                bottom: 55px;
+            }
+            
+            .music-control-fixed {
+                bottom: 0;
+                right: 15px;
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .music-slider-container {
+                bottom: 55px;
+                right: 15px;
+                width: 100px;
             }
         }

@@ -1,5 +1,4 @@
- 
-        const starsContainer = document.getElementById('stars');
+const starsContainer = document.getElementById('stars');
         for (let i = 0; i < 150; i++) {
             const star = document.createElement('div');
             star.className = 'star';
@@ -8,6 +7,57 @@
             star.style.animationDelay = Math.random() * 3 + 's';
             starsContainer.appendChild(star);
         }
+        
+        // Audio elements
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicBtnFixed = document.getElementById('musicBtnFixed');
+        const musicSlider = document.getElementById('musicSlider');
+        let isPlaying = false;
+        
+        // Music control
+        musicBtnFixed.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicBtnFixed.textContent = '🔊 Play Music';
+                musicBtnFixed.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                backgroundMusic.play().then(() => {
+                    musicBtnFixed.textContent = '🔇 Pause Music';
+                    musicBtnFixed.classList.add('playing');
+                    isPlaying = true;
+                }).catch(error => {
+                    console.log('Audio play failed:', error);
+                    // Handle autoplay restrictions
+                    alert('Please interact with the page to enable music playback.');
+                });
+            }
+        });
+        
+        // Music slider control
+        musicSlider.addEventListener('input', function() {
+            const sliderValue = this.value;
+            backgroundMusic.currentTime = (sliderValue / 100) * backgroundMusic.duration;
+        });
+        
+        // Update slider as music plays
+        backgroundMusic.addEventListener('timeupdate', function() {
+            const currentTime = backgroundMusic.currentTime;
+            const duration = backgroundMusic.duration;
+            if (duration > 0) {
+                const percentage = (currentTime / duration) * 100;
+                musicSlider.value = percentage;
+            }
+        });
+        
+        // Reset slider when music ends
+        backgroundMusic.addEventListener('ended', function() {
+            musicSlider.value = 0;
+            musicBtnFixed.textContent = '🔊 Play Music';
+            musicBtnFixed.classList.remove('playing');
+            isPlaying = false;
+        });
+        
         let litCount = 0;
         const diyas = document.querySelectorAll('.diya-interactive');
         const counter = document.getElementById('counter');
@@ -82,6 +132,16 @@
             const perfectRangoli = document.getElementById('perfectRangoli');
             rangoliGrid.classList.remove('completed');
             perfectRangoli.classList.remove('show');
+            
+            // Reset music
+            backgroundMusic.currentTime = 0;
+            musicSlider.value = 0;
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicBtnFixed.textContent = '🔊 Play Music';
+                musicBtnFixed.classList.remove('playing');
+                isPlaying = false;
+            }
         });
         function createSparkle(x, y) {
             const sparkle = document.createElement('div');
@@ -126,4 +186,3 @@
                 setTimeout(() => createFirework(), i * 400);
             }
         }, 1000);
-   
