@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali 2025 - Festival of Lights</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Happy Diwali 2025 - Festival of Lights">
+    <meta property="og:description" content="Celebrate Diwali with this interactive festival of lights experience. Light diyas, create rangoli, and enjoy fireworks!">
+    <meta property="og:image" content="https://123anubhav.github.io/happy-diwali-2025/happy-diwali-2025.jpg">
+    <meta property="og:url" content="https://123anubhav.github.io/happy-diwali-2025">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anubhav Diwali Celebration">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Happy Diwali 2025 - Festival of Lights">
+    <meta name="twitter:description" content="Celebrate Diwali with this interactive festival of lights experience. Light diyas, create rangoli, and enjoy fireworks!">
+    <meta name="twitter:image" content="https://123anubhav.github.io/happy-diwali-2025/happy-diwali-2025.jpg">
+    <meta name="twitter:site" content="@anubhav">
+    
+    <!-- LinkedIn Meta Tags -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+   
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="fireworks-container" id="fireworksContainer"></div>
+    <div class="hero">
+        <h1 class="title">✨ Happy Diwali ✨</h1>
+        <p class="subtitle">🪔 Festival of Lights 🪔</p>
+        <p style="font-size: clamp(1rem, 3vw, 1.3rem); color: #ffe4b5; text-align: center; margin-bottom: 30px;">
+            Click on the diyas to light them up! Click again to blow them out.
+        </p>
+        <div class="diya-interactive-container" id="diyaContainer">
+            <div class="diya-interactive" data-id="0">
+                <div class="diya-container">
+                    <div class="diya-spout-left"></div>
+                    <div class="diya-bowl"></div>
+                    <div class="diya-spout-right"></div>
+                    <div class="wick"></div>
+                    <div class="flame">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-core"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="diya-interactive" data-id="1">
+                <div class="diya-container">
+                    <div class="diya-spout-left"></div>
+                    <div class="diya-bowl"></div>
+                    <div class="diya-spout-right"></div>
+                    <div class="wick"></div>
+                    <div class="flame">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-core"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="diya-interactive" data-id="2">
+                <div class="diya-container">
+                    <div class="diya-spout-left"></div>
+                    <div class="diya-bowl"></div>
+                    <div class="diya-spout-right"></div>
+                    <div class="wick"></div>
+                    <div class="flame">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-core"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="diya-interactive" data-id="3">
+                <div class="diya-container">
+                    <div class="diya-spout-left"></div>
+                    <div class="diya-bowl"></div>
+                    <div class="diya-spout-right"></div>
+                    <div class="wick"></div>
+                    <div class="flame">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-core"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="diya-interactive" data-id="4">
+                <div class="diya-container">
+                    <div class="diya-spout-left"></div>
+                    <div class="diya-bowl"></div>
+                    <div class="diya-spout-right"></div>
+                    <div class="wick"></div>
+                    <div class="flame">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-core"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="light-counter" id="counter">0 / 5 Diyas Lit 🪔</div>
+        <button class="btn" id="fireworkBtn">Launch Fireworks! 🎆</button>
+        <button class="btn" id="resetBtn">Reset All 🔄</button>
+    </div>
+    <div class="rangoli-section">
+        <h2 class="rangoli-title">🌺 Create Your Rangoli 🌺</h2>
+        <p class="rangoli-instruction">Click on each tile to paint it with beautiful colors!</p>
+        <div class="rangoli-grid" id="rangoliGrid">
+            <div class="rangoli-tile" data-tile="0" style="--tile-color1: #ff1493; --tile-color2: #ff6b00;">🌸</div>
+            <div class="rangoli-tile" data-tile="1" style="--tile-color1: #ffd700; --tile-color2: #ff8c00;">🌼</div>
+            <div class="rangoli-tile" data-tile="2" style="--tile-color1: #00ff00; --tile-color2: #32cd32;">🌺</div>
+            <div class="rangoli-tile" data-tile="3" style="--tile-color1: #00bfff; --tile-color2: #1e90ff;">🌻</div>
+            <div class="rangoli-tile" data-tile="4" style="--tile-color1: #ff00ff; --tile-color2: #ff1493;">🌷</div>
+            <div class="rangoli-tile" data-tile="5" style="--tile-color1: #ffd700; --tile-color2: #ffaa00;">🏵️</div>
+            <div class="rangoli-tile" data-tile="6" style="--tile-color1: #ff6b00; --tile-color2: #ff4500;">🌹</div>
+            <div class="rangoli-tile" data-tile="7" style="--tile-color1: #00ff00; --tile-color2: #00fa9a;">💐</div>
+            <div class="rangoli-tile" data-tile="8" style="--tile-color1: #ff1493; --tile-color2: #ff00ff;">🌸</div>
+            <div class="rangoli-tile" data-tile="9" style="--tile-color1: #00bfff; --tile-color2: #4169e1;">🌼</div>
+            <div class="rangoli-tile" data-tile="10" style="--tile-color1: #ffd700; --tile-color2: #ff8c00;">🌺</div>
+            <div class="rangoli-tile" data-tile="11" style="--tile-color1: #ff6b00; --tile-color2: #ff1493;">🌻</div>
+        </div>
+        <div class="perfect-rangoli" id="perfectRangoli">
+            <div class="lotus-rangoli">
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="lotus-petal"></div>
+                <div class="inner-lotus">
+                    <div class="inner-petal"></div>
+                    <div class="inner-petal"></div>
+                    <div class="inner-petal"></div>
+                    <div class="inner-petal"></div>
+                    <div class="inner-petal"></div>
+                    <div class="inner-petal"></div>
+                </div>
+                <div class="center-mandala"></div>
+            </div>
+        </div>
+        <div class="rangoli-counter" id="rangoliCounter">0 / 12 Tiles Painted 🎨</div>
+        <div class="rangoli-complete-msg" id="rangoliCompleteMsg">🎉 Beautiful Rangoli Complete! 🎉</div>
+    </div>
+    <div class="message-card">
+        <h2>🌟 The Festival of Lights 🌟</h2>
+        <p>Diwali celebrates the victory of light over darkness and good over evil. As we light each diya, we illuminate not just our homes, but our hearts and souls with positivity, hope, and joy.</p>
+    </div>
+    <div class="message-card">
+        <h2>✨ May Your Life Shine Bright ✨</h2>
+        <p>May this Diwali bring endless moments of joy and prosperity to your life. May the glow of diyas illuminate your path to success, and may the sweetness of festivities fill your days with happiness and warmth.</p>
+    </div>
+    <div class="bottom-diyas">
+        <div class="bottom-diya-container">
+            <div class="bottom-diya">
+                <div class="flame">
+                    <div class="flame-outer"></div>
+                    <div class="flame-middle"></div>
+                    <div class="flame-core"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-diya-container">
+            <div class="bottom-diya">
+                <div class="flame">
+                    <div class="flame-outer"></div>
+                    <div class="flame-middle"></div>
+                    <div class="flame-core"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-diya-container">
+            <div class="bottom-diya">
+                <div class="flame">
+                    <div class="flame-outer"></div>
+                    <div class="flame-middle"></div>
+                    <div class="flame-core"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-diya-container">
+            <div class="bottom-diya">
+                <div class="flame">
+                    <div class="flame-outer"></div>
+                    <div class="flame-middle"></div>
+                    <div class="flame-core"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <footer>
+    Created with <span class="heartbeat">❤️</span> by <a href="https://anubhav-webpage.vercel.app/" target="_blank">Anubhav</a>
+</footer>
+   
+<script src="script.js"></script>
+</body>
+</html>
